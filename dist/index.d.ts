@@ -15,7 +15,7 @@ export { parseURITemplate, matchURITemplate, resolveURITemplate, TemplateRegistr
 export type { URITemplate, URIMatch } from "./core/resource-uri-templates.js";
 export { HttpMCPClient } from "./clients/mcp-http.js";
 export { StdioMCPClient } from "./clients/mcp-stdio.js";
-export type { IMcpClient, MCPToolSchema, MCPToolResponse, MCPResourceList, MCPResourceContent, MCPPromptList, MCPPromptResponse, McpServerConfig, McpHttpServerConfig, McpStdioServerConfig, } from "./clients/types.js";
+export type { IMcpClient, MCPToolSchema, MCPToolResponse, MCPResourceList, MCPResourceContent, MCPPrompt, MCPPromptArgument, MCPPromptList, MCPPromptMessage, MCPPromptResponse, McpServerConfig, McpHttpServerConfig, McpStdioServerConfig, } from "./clients/types.js";
 export { default as logger, createLogger, log, _setForceStdErrMode } from "./utils/logger.js";
 export type { Logger, LogLevel } from "./utils/logger.js";
 export { zodToMcpJsonSchema, isZodArray, fixAdditionalProperties } from "./utils/zod-to-mcp-schema.js";
