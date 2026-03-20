@@ -1,0 +1,1 @@
+{"version":3,"file":"server-http.d.ts","sourceRoot":"","sources":["../../src/core/server-http.ts"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAMH,OAAO,KAAK,EAAC,MAAM,EAAC,MAAM,2CAA2C,CAAC;AAyStE,wBAAsB,eAAe,CACnC,IAAI,EAAE,MAAM,EACZ,IAAI,EAAE,MAAM,EACZ,SAAS,EAAE,MAAM,EACjB,iBAAiB,EAAE,MAAM,IAAI,EAC7B,cAAc,EAAE,MAAM,IAAI,GACzB,OAAO,CAAC,IAAI,CAAC,CAsFf"}
