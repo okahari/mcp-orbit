@@ -90,3 +90,6 @@ export type {ResourceMetadata, StoreOptions} from "./utils/dynamic-resource-mana
 
 // ── CLI helpers ───────────────────────────────────────────────────────────────
 export {parseArgs} from "./cli.js";
+
+// ── Built-in Plugins ──────────────────────────────────────────────────────────
+export {diagnosticsPlugin} from "./plugins/diagnostics.js";
