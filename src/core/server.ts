@@ -236,10 +236,10 @@ export function createMCPServer(name = "mcp-orbit", version = "1.0.0"): Server {
 }
 
 function logSecurityStatus(): void {
-  const status = process.env.MCP_API_KEY
+  const status = process.env.MCP_ORBIT_API_KEY
     ? "   Auth: ✓ API Key authentication enabled"
-    : "   Auth: ✗ No MCP_API_KEY set — server accepts all requests (development mode).";
-  const logger = process.env.MCP_API_KEY ? serverLogger.info : serverLogger.warn;
+    : "   Auth: ✗ No MCP_ORBIT_API_KEY set — server accepts all requests (development mode).";
+  const logger = process.env.MCP_ORBIT_API_KEY ? serverLogger.info : serverLogger.warn;
   logger(status);
 }
 

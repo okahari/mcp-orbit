@@ -78,7 +78,7 @@ function sendJsonRpcError(res, statusCode, code, message, context) {
 // AUTHENTICATION
 // ============================================================================
 function checkAuthentication(req) {
-    const apiKey = process.env.MCP_API_KEY;
+    const apiKey = process.env.MCP_ORBIT_API_KEY;
     // No API key configured = no auth required (development mode)
     if (!apiKey) {
         return { authenticated: true };
