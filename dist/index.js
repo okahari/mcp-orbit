@@ -1,5 +1,5 @@
 /**
- * @grembel/mcp-core — Public API
+ * mcp-orbit — Public API
  *
  * Everything a tool package needs to build its own MCP server.
  */
