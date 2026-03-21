@@ -9,7 +9,6 @@
  */
 
 import type {ServerConfig, TransportMode} from "./core/server.js";
-import {_setForceStdErrMode} from "./utils/logger.js";
 
 /**
  * Parse command line arguments into a ServerConfig.
@@ -61,12 +60,10 @@ export function parseArgs(): ServerConfig {
 }
 
 /**
- * Must be called before any logging or server start.
- * Redirects logger output to stderr in stdio mode so log lines
- * don't pollute the JSON-RPC stream on stdout.
+ * @deprecated No longer needed — startServer() now handles stderr
+ * redirection automatically in stdio mode. Safe to remove from plugins.
  */
-export function applyPreInit(config: ServerConfig): void {
-  if (config.mode === "stdio") {
-    _setForceStdErrMode(true);
-  }
+export function applyPreInit(_config: ServerConfig): void {
+  // No-op — kept for backward compatibility.
+  // startServer() now calls _setForceStdErrMode() internally.
 }

@@ -262,6 +262,12 @@ function logServerStats(): void {
 }
 
 export async function startServer(config: ServerConfig): Promise<void> {
+  // Auto-redirect logs to stderr in stdio mode (prevents JSON-RPC stream corruption)
+  if (config.mode === "stdio") {
+    const {_setForceStdErrMode} = await import("../utils/logger.js");
+    _setForceStdErrMode(true);
+  }
+
   config.tools?.forEach((tool) => registerTool(tool));
 
   const mcpServer = createMCPServer(config.serverName, config.serverVersion);

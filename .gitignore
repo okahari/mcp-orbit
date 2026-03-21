@@ -1,7 +1,8 @@
 # Dependencies
 node_modules/
 
-# Build output — dist/ is NOT ignored (needed for github: dependency installs)
+# Build output
+dist/
 *.tsbuildinfo
 
 # Environment
