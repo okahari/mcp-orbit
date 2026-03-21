@@ -1,5 +1,5 @@
 /**
- * CLI Helpers — shared by all grembel-mcp-* packages
+ * CLI Helpers — shared by all mcp-orbit packages
  *
  * parseArgs():    Reads --stdio / --http / --http-port / --http-host from argv
  *                 and PORT / MCP_HTTP_HOST from env.

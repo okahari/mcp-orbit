@@ -158,7 +158,7 @@ export class DynamicResourceManager {
     async storeIfLarge(toolName, result, options = {}) {
         if (this.isCacheDisabled()) {
             if (!this.cacheDisabledLogged) {
-                resourceLogger.warn("Caching disabled via GREMBEL_MCP_DISABLE_CACHE");
+                resourceLogger.warn("Caching disabled via MCP_DISABLE_CACHE");
                 this.cacheDisabledLogged = true;
             }
             return undefined;
@@ -445,7 +445,7 @@ export class DynamicResourceManager {
         }
     }
     isCacheDisabled() {
-        const raw = process.env.GREMBEL_MCP_DISABLE_CACHE;
+        const raw = process.env.MCP_DISABLE_CACHE;
         if (!raw) {
             return false;
         }

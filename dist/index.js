@@ -21,11 +21,6 @@ export { default as logger, createLogger, log, _setForceStdErrMode } from "./uti
 export { zodToMcpJsonSchema, isZodArray, fixAdditionalProperties } from "./utils/zod-to-mcp-schema.js";
 export { HTTPClient, httpClient } from "./utils/http-client.js";
 export { dynamicResourceManager, DynamicResourceManager } from "./utils/dynamic-resource-manager.js";
-export { getDbPath } from "./utils/db-path.js";
-// ── Built-in generic tools ────────────────────────────────────────────────────
-export { tool as httpRequestTool } from "./tools/http-request.js";
-export { queryCachedResource } from "./tools/resource/query-cached-resource.js";
-export { storeCacheResource } from "./tools/resource/store-cache-resource.js";
 // ── CLI helpers ───────────────────────────────────────────────────────────────
 export { parseArgs, applyPreInit } from "./cli.js";
 //# sourceMappingURL=index.js.map

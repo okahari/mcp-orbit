@@ -131,7 +131,7 @@ function sendJsonRpcError(
 // ============================================================================
 
 function checkAuthentication(req: IncomingMessage): AuthResult {
-  const apiKey = process.env.GREMBEL_MCP_API_KEY;
+  const apiKey = process.env.MCP_API_KEY;
 
   // No API key configured = no auth required (development mode)
   if (!apiKey) {
@@ -172,7 +172,7 @@ function handleHealthCheck(res: ServerResponse, context: RequestContext): void {
     200,
     {
       status: "ok",
-      service: "grembel-mcp-server",
+      service: "mcp-orbit",
       transport: "streamable-http",
       protocol: "2025-03-26",
       timestamp: Date.now(),

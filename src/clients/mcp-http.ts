@@ -124,7 +124,7 @@ export class HttpMCPClient implements IMcpClient {
   // ============================================================================
 
   private async createClient(server: McpHttpServerConfig, timeoutMs: number): Promise<Client> {
-    const client = new Client({name: "grembel-mcp-client", version: "1.0.0"});
+    const client = new Client({name: "mcp-orbit-client", version: "1.0.0"});
 
     // Wire up event handlers from SDK Client to our wrapper
     client.onerror = (error) => {

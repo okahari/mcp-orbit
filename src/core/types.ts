@@ -1,7 +1,7 @@
 /**
  * Core Type Definitions
  *
- * Base types for the entire @grembel/mcp-core framework.
+ * Base types for the mcp-orbit framework.
  */
 
 import {z} from "zod";

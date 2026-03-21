@@ -1,7 +1,7 @@
 /**
  * MCP Client Types & Interfaces
  *
- * Shared types for grembel-mcp-server clients
+ * Shared types for mcp-orbit clients
  * Used by both real clients and mock clients
  */
 

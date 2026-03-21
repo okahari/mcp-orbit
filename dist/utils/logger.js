@@ -21,7 +21,7 @@ const LEVEL_WRITERS = {
     warn: (...args) => getWriter("warn")(...args),
     error: (...args) => getWriter("error")(...args),
 };
-const GLOBAL_LEVEL = resolveLogLevel(process.env.GREMBEL_LOG_LEVEL ?? process.env.LOG_LEVEL ?? "info");
+const GLOBAL_LEVEL = resolveLogLevel(process.env.MCP_LOG_LEVEL ?? process.env.LOG_LEVEL ?? "info");
 export let forceStdErrMode = false;
 export function _setForceStdErrMode(value) {
     forceStdErrMode = value;

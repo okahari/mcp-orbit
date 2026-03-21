@@ -12,7 +12,6 @@ Build MCP-compliant tool servers with stdio or HTTP transport, define tools with
 - **Zod Integration** — Define tool input schemas with Zod, auto-converted to JSON Schema
 - **Resource System** — RFC 6570 URI templates for dynamic resources
 - **Prompt Registry** — Templated prompts with argument validation
-- **Built-in Tools** — Universal HTTP request tool included
 - **CLI Helpers** — `--stdio` / `--http` argument parsing out of the box
 
 ## Install
@@ -192,24 +191,9 @@ createAndRegisterPrompt({
 |--------|-------------|
 | `createLogger(scope)` | Scoped, colored console logger |
 | `zodToMcpJsonSchema(schema)` | Convert Zod schema to MCP JSON Schema |
-| `getDbPath(filename)` | Platform-aware data directory path |
 | `HTTPClient` | Lightweight HTTP client for tool implementations |
 | `parseArgs()` | Parse `--stdio` / `--http` CLI arguments |
 | `applyPreInit(config)` | Configure stderr logging for stdio mode |
-
-### Built-in Tools
-
-#### HTTP Request Tool
-
-A universal HTTP request tool ready to register:
-
-```typescript
-import { httpRequestTool, registerTool } from "mcp-orbit";
-
-registerTool(httpRequestTool);
-```
-
-Supports GET/POST/PUT/DELETE with authentication (Bearer, Basic, API Key), query parameters, JSON bodies, and configurable timeouts.
 
 ## Building Plugins
 

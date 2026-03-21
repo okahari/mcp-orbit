@@ -121,10 +121,10 @@ export async function executeTool(name, args) {
     toolLogger.info(`✅ TOOL COMPLETED: ${name} | ${duration}ms | status=${result.isError ? "ERROR" : "OK"}`);
     return result;
 }
-export function createMCPServer() {
+export function createMCPServer(name = "mcp-orbit", version = "1.0.0") {
     const server = new Server({
-        name: "grembel-mcp-server",
-        version: "2.0.0",
+        name,
+        version,
     }, {
         capabilities: {
             tools: {},
@@ -194,10 +194,10 @@ export function createMCPServer() {
     return server;
 }
 function logSecurityStatus() {
-    const status = process.env.GREMBEL_MCP_API_KEY
+    const status = process.env.MCP_API_KEY
         ? "   Auth: ✓ API Key authentication enabled"
-        : "   Auth: ✗ CRITICAL - GREMBEL_MCP_API_KEY not set! Server will reject all requests.";
-    const logger = process.env.GREMBEL_MCP_API_KEY ? serverLogger.info : serverLogger.error;
+        : "   Auth: ✗ No MCP_API_KEY set — server accepts all requests (development mode).";
+    const logger = process.env.MCP_API_KEY ? serverLogger.info : serverLogger.warn;
     logger(status);
 }
 function logServerStats() {
@@ -218,7 +218,7 @@ function logServerStats() {
 }
 export async function startServer(config) {
     config.tools?.forEach((tool) => registerTool(tool));
-    const mcpServer = createMCPServer();
+    const mcpServer = createMCPServer(config.serverName, config.serverVersion);
     const { mode, httpPort = DEFAULT_HTTP_PORT, httpHost = DEFAULT_HTTP_HOST } = config;
     if (mode === "http") {
         await startHttpServer(httpPort, httpHost, mcpServer, logSecurityStatus, logServerStats);
