@@ -1,6 +1,6 @@
 {
   "name": "mcp-orbit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP Server Framework — server, transports, tool registry, clients, and utilities",
   "type": "module",
   "main": "dist/index.js",
