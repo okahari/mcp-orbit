@@ -1,11 +1,8 @@
 /**
  * CLI Helpers — shared by all mcp-orbit packages
  *
- * parseArgs():    Reads --stdio / --http / --http-port / --http-host from argv
- *                 and PORT / MCP_HTTP_HOST from env.
- *
- * applyPreInit(): Forces logger output to stderr when running in stdio mode
- *                 (so log lines don't corrupt the JSON-RPC stream on stdout).
+ * parseArgs(): Reads --stdio / --http / --http-port / --http-host from argv
+ *              and PORT / MCP_HTTP_HOST from env.
  */
 
 import type {ServerConfig, TransportMode} from "./core/server.js";
@@ -59,11 +56,3 @@ export function parseArgs(): ServerConfig {
   return {mode, httpPort, httpHost};
 }
 
-/**
- * @deprecated No longer needed — startServer() now handles stderr
- * redirection automatically in stdio mode. Safe to remove from plugins.
- */
-export function applyPreInit(_config: ServerConfig): void {
-  // No-op — kept for backward compatibility.
-  // startServer() now calls _setForceStdErrMode() internally.
-}

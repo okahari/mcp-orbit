@@ -4,7 +4,6 @@
  */
 import {z} from "zod";
 import {registerTool, startServer} from "../../core/server.js";
-import {applyPreInit} from "../../cli.js";
 import {zodToMcpJsonSchema} from "../../utils/zod-to-mcp-schema.js";
 import type {Tool, JsonSchema} from "../../core/types.js";
 
@@ -29,6 +28,4 @@ const tool: Tool = {
 
 registerTool(tool);
 
-const config = {mode: "stdio" as const};
-applyPreInit(config);
-startServer({...config, serverName: "test-roundtrip-server", serverVersion: "0.0.1"});
+startServer({mode: "stdio", serverName: "test-roundtrip-server", serverVersion: "0.0.1"});

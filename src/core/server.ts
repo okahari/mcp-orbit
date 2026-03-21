@@ -15,7 +15,9 @@ import {startHttpServer} from "./server-http.js";
 import {startStdioServer} from "./server-stdio.js";
 import logger from "../utils/logger.js";
 import {isZodArray} from "../utils/zod-to-mcp-schema.js";
-import type {Tool, MCPToolResult, MCPToolDefinition} from "./types.js";
+import type {Tool, MCPToolResult, MCPToolDefinition, MCPPlugin} from "./types.js";
+import {createAndRegisterResource} from "./resource-registry.js";
+import {createAndRegisterPrompt} from "./prompt-registry.js";
 
 const serverLogger = logger.child("server");
 const toolLogger = logger.child("tools");
@@ -29,6 +31,7 @@ export interface ServerConfig {
   httpPort?: number;
   httpHost?: string;
   tools?: Tool[];
+  plugins?: MCPPlugin[];
   serverName?: string;
   serverVersion?: string;
 }
@@ -40,6 +43,35 @@ export function registerTool(tool: Tool): void {
     toolLogger.warn(`Tool '${tool.definition.name}' already registered, overwriting.`);
   }
   toolRegistry.set(tool.definition.name, tool);
+}
+
+/**
+ * Register an entire plugin (tools + resources + prompts) in one call.
+ *
+ * ```typescript
+ * import { krakenPlugin } from "mcp-plugin-kraken";
+ * await registerPlugin(krakenPlugin);
+ * ```
+ */
+export async function registerPlugin(plugin: MCPPlugin): Promise<void> {
+  const pluginLogger = serverLogger.child(plugin.name);
+
+  if (plugin.init) {
+    pluginLogger.info("Initializing plugin...");
+    await plugin.init();
+  }
+
+  const toolCount = plugin.tools?.length ?? 0;
+  const resourceCount = plugin.resources?.length ?? 0;
+  const promptCount = plugin.prompts?.length ?? 0;
+
+  plugin.tools?.forEach((tool) => registerTool(tool));
+  plugin.resources?.forEach((resource) => createAndRegisterResource(resource));
+  plugin.prompts?.forEach((prompt) => createAndRegisterPrompt(prompt));
+
+  pluginLogger.info(
+    `Plugin registered: ${toolCount} tools, ${resourceCount} resources, ${promptCount} prompts`,
+  );
 }
 
 export function getTool(name: string): Tool | undefined {
@@ -269,6 +301,13 @@ export async function startServer(config: ServerConfig): Promise<void> {
   }
 
   config.tools?.forEach((tool) => registerTool(tool));
+
+  // Register plugins (tools + resources + prompts in one call)
+  if (config.plugins) {
+    for (const plugin of config.plugins) {
+      await registerPlugin(plugin);
+    }
+  }
 
   const mcpServer = createMCPServer(config.serverName, config.serverVersion);
   const {mode, httpPort = DEFAULT_HTTP_PORT, httpHost = DEFAULT_HTTP_HOST} = config;

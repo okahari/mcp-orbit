@@ -8,6 +8,7 @@
 export {
   startServer,
   registerTool,
+  registerPlugin,
   executeTool,
   createMCPServer,
   getTool,
@@ -38,6 +39,7 @@ export type {
   MCPPromptDefinition,
   PromptMessage,
   PromptProvider,
+  MCPPlugin,
 } from "./core/types.js";
 export {toSerializableToolDefinition} from "./core/types.js";
 
@@ -74,7 +76,7 @@ export type {
 } from "./clients/types.js";
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
-export {default as logger, createLogger, log, _setForceStdErrMode} from "./utils/logger.js";
+export {default as logger, createLogger, log} from "./utils/logger.js";
 export type {Logger, LogLevel} from "./utils/logger.js";
 
 export {zodToMcpJsonSchema, isZodArray, fixAdditionalProperties} from "./utils/zod-to-mcp-schema.js";
@@ -87,4 +89,4 @@ export {dynamicResourceManager, DynamicResourceManager} from "./utils/dynamic-re
 export type {ResourceMetadata, StoreOptions} from "./utils/dynamic-resource-manager.js";
 
 // ── CLI helpers ───────────────────────────────────────────────────────────────
-export {parseArgs, applyPreInit} from "./cli.js";
+export {parseArgs} from "./cli.js";

@@ -271,3 +271,42 @@ export interface PromptProvider {
 export function toSerializableToolDefinition(tool: Tool): MCPToolDefinition {
   return JSON.parse(JSON.stringify(tool.definition)) as MCPToolDefinition;
 }
+
+// ============================================================================
+// PLUGIN INTERFACE
+// ============================================================================
+
+/**
+ * MCP Plugin — bundles tools, resources, and prompts into a single registrable unit.
+ *
+ * A plugin packages everything an MCP server needs from one domain
+ * (e.g. "kraken", "openweather") into a single object that can be
+ * registered with one call:
+ *
+ * ```typescript
+ * import { krakenPlugin } from "mcp-plugin-kraken";
+ * registerPlugin(krakenPlugin);
+ * ```
+ */
+export interface MCPPlugin {
+  /** Unique plugin name (e.g. "kraken", "openweather") */
+  name: string;
+  /** Plugin version (e.g. "1.0.0") */
+  version?: string;
+  /** Plugin description */
+  description?: string;
+
+  /** Tools provided by this plugin */
+  tools?: Tool[];
+  /** Resources provided by this plugin */
+  resources?: ResourceProvider[];
+  /** Prompts provided by this plugin */
+  prompts?: PromptProvider[];
+
+  /**
+   * Optional async initialization hook.
+   * Called during registerPlugin() before tools/resources/prompts are registered.
+   * Use for DB connections, API key validation, etc.
+   */
+  init?: () => Promise<void>;
+}
